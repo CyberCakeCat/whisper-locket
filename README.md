@@ -22,9 +22,9 @@ My favourite part is the screen. It's a brass sky with little animals. A hare pr
 
 | Folder | What's inside |
 | --- | --- |
-| [`firmware/ThinkingOutLoud`](firmware/) | The Arduino sketch for the pendant |
-| [`apps-script`](apps-script/) | `Code.gs`, the Google script that turns audio into notes |
-| [`hardware`](hardware/) | Parts list (CSV) and the printed loop (STL) |
+| [`firmware/ThinkingOutLoud`](firmware/) | The Arduino sketch for the pendant (v1.5) |
+| [`apps-script`](apps-script/) | `Code.gs` (v1.1.0), the Google script that turns audio into notes |
+| [`hardware`](hardware/) | Parts list (CSV) and the printed loop (`loop.stl`) |
 | [`3d`](3d/) | The interactive 3D model |
 | [`design`](design/) | The Brass sky drawings and the scripts that render them |
 | [`images`](images/) | Every picture and diagram in this guide |
@@ -38,7 +38,8 @@ This is a beginner project, but it isn't finished. Here is where my own pendant 
 | Recording to the microSD card | Works on my board. Voice is clear on a desk |
 | Upload over Wi-Fi to Google, notes in Telegram and Drive | Works on my board |
 | Brass sky screens, power off with PWR | Works on my board (firmware v1.4) |
-| Firmware v1.6 from this guide: double press to start, recordings up to 60 min sent in 5-minute parts | Compiles, tested on my computer. Not run on the board yet |
+| Firmware v1.5, the code in this repo: double press to start, recordings up to 2 minutes | Compiles. Not run on the board yet (my board runs v1.4) |
+| Firmware v1.6: recordings up to 60 minutes, sent in 5-minute parts | Written and tested on my computer. Coming to this repo next |
 | Wearing it on the neck | Not tested. The microphone is on the back and faces your chest |
 | Battery in a felt pocket | My plan, not built yet. Battery life numbers are estimates |
 
@@ -89,7 +90,7 @@ Do the software first, while the board is bare. Add the battery only when record
 
 1. Install Arduino IDE 2.
 2. In Boards Manager, install **esp32 by Espressif Systems, version 3.1.1**. Not the newest one: Waveshare's libraries need 3.0.2 to 3.1.1.
-3. Download [Waveshare's repo for this board](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.46) as a ZIP. In its Arduino example files there is a `libraries` folder. Copy `lvgl` (8.3.10, already set up for this screen) and `ESP32-audioI2S-master` into `Documents/Arduino/libraries`.
+3. Download [Waveshare's repo for this board](https://github.com/waveshareteam/ESP32-S3-Touch-LCD-1.46) as a ZIP. Open `example/Arduino-3.1.1/libraries` and copy `lvgl` (8.3.10, already set up for this screen) and `ESP32-audioI2S-master` into `Documents/Arduino/libraries`.
 4. Open [`firmware/ThinkingOutLoud/ThinkingOutLoud.ino`](firmware/) from this repo.
 5. In the Tools menu set:
     - Board: **ESP32S3 Dev Module**. Pick it by hand. Auto-detect shows "ESP32 Family Device" without the menus you need
@@ -115,12 +116,12 @@ This is the cloud part. It runs in your own Google account, so your notes don't 
     - `LLM`: `openai`
     - `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`
     - `NOTES_FOLDER_ID`: the folder ID from step 2
-    - `LANG`: the language of your summaries (values are in `Code.gs`)
+    - `LANG` (optional): `en` or `ru`, the language of your summaries
 6. Choose `checkSetup` in the function menu and press Run. Google asks for permissions: click Advanced, then "Go to … (unsafe)". It says unsafe because the script is yours and not reviewed by Google. Every line should get a ✓.
-7. Run `testSort` once. It sorts a test sentence into notes, so you know OpenAI answers.
+7. Run `testSort` once. It sorts a test sentence into notes, so you know OpenAI answers. Then run `setupTriggers` once: it adds the evening summary at 21:00 and the weekly one on Sunday at 19:00.
 8. Deploy, New deployment, type **Web app**. Execute as: **Me**. Who has access: **Anyone**. Copy the web app URL. "Anyone" sounds scary, but the script answers only when the secret word matches.
 
-The evening summary at 21:00 and the weekly one on Sunday at 19:00 run on Apps Script time triggers.
+The audio isn't kept after it becomes text, unless you set `KEEP_AUDIO` to `true`.
 
 ### 3. Fill in secrets.h
 
@@ -190,7 +191,7 @@ Two ways to control it: the BOOT button, or taps on the glass.
 | Tap twice when nothing is happening | Today's summary |
 | Hold PWR for 2 seconds | Switches off |
 
-There's no auto-stop on silence. I pause a lot when I think, and I didn't want it to cut me off. A recording can last up to 60 minutes, and a chime rings 10 seconds before the end. After 30 seconds the screen dims to save the battery. Long recordings are sent in 5-minute parts, and the screen counts them ("3 of 9").
+There's no auto-stop on silence. I pause a lot when I think, and I didn't want it to cut me off. In v1.5 a recording can last up to 2 minutes, and a chime rings 10 seconds before the end. v1.6 raises that to 60 minutes, dims the screen after 30 seconds and sends long recordings in 5-minute parts, counting them on the screen ("3 of 9").
 
 If Wi-Fi isn't there, recordings wait on the card. The pendant tries again every 15 minutes, or right away when you switch it on. Each file is deleted from the card only after Google says it got it. The clock sets itself from the internet when it powers up and once a day.
 
@@ -200,13 +201,13 @@ In Telegram you get a short note for each thought, a summary after 21:00, and a 
 
 These are my design mockups. My board runs the same art with firmware v1.4.
 
-**Settings you can change** (in the firmware files):
+**Settings you can change** (in `config.h`):
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `TOL_MAX_REC_S` | 3600 | Longest recording in seconds. Put 480 for 8 minutes |
-| `TOL_PART_S` | 300 | Length of each part sent to Google, in seconds |
-| `TOL_MIC_GAIN` | see code | Microphone volume. Raise it if notes come out quiet |
+| `TOL_MAX_REC_S` | 120 | Longest recording in seconds (3600 in v1.6) |
+| `TOL_PART_S` | 300 | v1.6 only: length of each part sent to Google, in seconds |
+| `TOL_MIC_GAIN` | 4 | Microphone volume, 1 to 8. Raise it if notes come out quiet |
 | `TOL_TOUCH_WAKE` | 1 | 1 = a tap wakes the dark screen. 0 = it doesn't, and probably saves some battery |
 
 ## Make your own screens
@@ -308,9 +309,9 @@ Most of these happened to me while I was building it.
 - Check polarity with a multimeter every time you make or buy a cable.
 - Use 100% wool felt. Synthetic felt can melt.
 - The back of the board is covered only by felt. Don't wear it under wet clothes.
-- A press in a pocket can start a recording that runs up to an hour. Lower `TOL_MAX_REC_S` if that worries you.
+- A press in a pocket can start a recording that runs until the limit: 2 minutes in v1.5, an hour in v1.6. Lower `TOL_MAX_REC_S` if that worries you.
 
-**Privacy.** It records only after you start it, and only until you stop it. The audio goes to your own Google script and then to OpenAI to become text. If that matters to you, read OpenAI's data policy first. The file is deleted from the card once Google confirms it. Your notes live in your own Drive and Telegram.
+**Privacy.** It records only after you start it, and only until you stop it. The audio goes to your own Google script and then to OpenAI to become text. If that matters to you, read OpenAI's data policy first. The file is deleted from the card once Google confirms it, and the script doesn't keep the audio. Your notes live in your own Drive and Telegram.
 
 Record yourself. If someone else is in the recording, ask them first.
 
@@ -338,5 +339,6 @@ If you build one, show me on Instagram: [@iot.ai.me](https://www.instagram.com/i
 ## License
 
 - Code (firmware, Apps Script, the scripts in `design/tools`): [GNU GPL-3.0](LICENSE).
+- Some files in the sketch come from Waveshare, Espressif and two open fonts: see [`NOTICE.md`](firmware/ThinkingOutLoud/NOTICE.md).
 - Pictures, the 3D model and the screen drawings (`images/`, `3d/`, `design/components/`): [CC BY-NC-SA 4.0](LICENSE-ART.md). Use them for your own builds, credit Solder & Sugar, don't sell them.
 - The Doto font: SIL Open Font License 1.1.
