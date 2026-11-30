@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brass sky: idle by day</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#415A4B}
+@keyframes tw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(0.66);opacity:0.5}}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(0.08)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+@keyframes shoot{0%,78%{transform:translate(0,0) rotate(-28deg);opacity:0}82%{opacity:1}100%{transform:translate(-260px,140px) rotate(-28deg);opacity:0}}
+.shoot{animation:shoot 7s ease-in infinite}
+@keyframes legA{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+@keyframes legB{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.legA{transform-box:fill-box;transform-origin:50% 0;animation:legA 0.9s ease-in-out infinite}
+.legB{transform-box:fill-box;transform-origin:50% 0;animation:legB 0.9s ease-in-out infinite}
+@keyframes trot{0%,100%{transform:translate(-18px,0)}25%,75%{transform:translate(0,-3px)}50%{transform:translate(18px,0) scaleX(1)}}
+.trot{animation:trot 5.4s ease-in-out infinite}
+</style>
+</helmet>
+<div style="width: 412px; height: 412px; border-radius: 50%; overflow: hidden; position: relative; background: #415A4B">
+<div style="position: absolute; left: 0; top: 0; width: 412px; height: 412px">
+<dc-import name="Sky" seed="{{ seed }}" count="{{ 13 }}" clear="{{ 140 }}" tone="sage" hint-size="412px,412px"></dc-import>
+</div>
+<div class="shoot" style="position: absolute; left: 300px; top: 78px; width: 74px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #FFF6D2 0%, rgba(255,246,210,0) 100%)"></div>
+<div style="position: absolute; left: 154px; top: 34px; width: 104px; height: 104px">
+<dc-import name="Sun" size="{{ 104 }}" mood="calm" spin="{{ true }}" level="{{ 0.3 }}" hint-size="104px,104px"></dc-import>
+</div>
+<div style="position: absolute; left: 0; top: 142px; width: 412px; display: flex; justify-content: center; font-family: 'Doto', monospace; font-weight: 900; font-size: 72px; line-height: 1.1; color: #F3D57E; text-shadow: 0 2px 0 #5A400C, 0 3px 8px rgba(20,30,24,0.7)">14:32</div>
+<div style="position: absolute; left: 0; top: 226px; width: 412px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: 'Doto', monospace; font-weight: 800; color: #FBF1D6; text-shadow: 0 1px 2px #1D2A22, 0 0 10px rgba(29,42,34,0.85)">
+<div style="font-size: 19px">Friday, 27 November</div>
+<div style="font-size: 15px; color: #EBDDB8">2 waiting · 62%</div>
+</div>
+<div class="trot" style="position: absolute; left: 160px; top: 318px; width: 92px; height: 69px">
+<dc-import name="Horse" width="{{ 92 }}" hint-size="92px,69px"></dc-import>
+</div>
+<div style="position: absolute; left: 0; top: 276px; width: 412px; height: 44px; display: flex; align-items: center; justify-content: center; font-family: 'Doto', monospace; font-weight: 900; font-size: 21px; letter-spacing: 0.5px; color: #F3D57E; text-shadow: 0 2px 0 #3A2A08, 0 0 12px rgba(20,20,16,0.9)">press and talk</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seed":{"editor":"int","default":3},"$preview":{"width":412,"height":412}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { seed: this.props.seed ?? 3 };
+  }
+}
+</script>
+</body>
+</html>

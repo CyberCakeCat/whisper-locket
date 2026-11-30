@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brass sky: a swallow carries the thought</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#415A4B}
+@keyframes tw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(0.66);opacity:0.5}}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes flapU{from{transform:scaleY(1)}to{transform:scaleY(0.42)}}
+.wingU{transform-box:fill-box;transform-origin:100% 100%;animation:flapU 0.42s ease-in-out infinite alternate}
+@keyframes flapD{from{transform:scaleY(0.55)}to{transform:scaleY(1.05)}}
+.wingD{transform-box:fill-box;transform-origin:100% 0%;animation:flapD 0.42s ease-in-out infinite alternate}
+@keyframes fly{0%,100%{transform:translate(0,6px) rotate(-8deg)}50%{transform:translate(8px,-8px) rotate(-14deg)}}
+.fly{animation:fly 2.8s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes trail{0%{transform:translate(0,0) scale(1);opacity:0.9}100%{transform:translate(-46px,30px) scale(0.3);opacity:0}}
+.trail{animation:trail 1.8s ease-out infinite}
+</style>
+</helmet>
+<div style="width: 412px; height: 412px; border-radius: 50%; overflow: hidden; position: relative; background: #415A4B">
+<div style="position: absolute; left: 0; top: 0; width: 412px; height: 412px">
+<dc-import name="Sky" seed="{{ 11 }}" count="{{ 12 }}" clear="{{ 150 }}" tone="sage" hint-size="412px,412px"></dc-import>
+</div>
+<svg width="412" height="412" viewBox="0 0 412 412" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<path d="{{rimArc}}" fill="none" stroke="#FFE7A0" stroke-width="3.5" stroke-linecap="round" style="filter: drop-shadow(0 0 3px rgba(255,231,160,0.8))"></path>
+</svg>
+<div style="position: absolute; left: 0; top: 70px; width: 412px; display: flex; justify-content: center; font-family: 'Doto', monospace; font-weight: 800; font-size: 19px; color: #FBF1D6; text-shadow: 0 1px 2px #1D2A22, 0 0 10px rgba(29,42,34,0.85)">off to the sky</div>
+<svg class="trail" width="12" height="12" viewBox="-20 -20 40 40" aria-hidden="true" style="position: absolute; left: 140px; top: 196px"><path d="M0 -20C1.6 -6 3 -3 13 0C3 3 1.6 6 0 20C-1.6 6 -3 3 -13 0C-3 -3 -1.6 -6 0 -20Z" fill="#F3D57E"></path></svg>
+<svg class="trail" width="9" height="9" viewBox="-20 -20 40 40" aria-hidden="true" style="position: absolute; left: 150px; top: 186px; animation-delay: 0.6s"><path d="M0 -20C1.6 -6 3 -3 13 0C3 3 1.6 6 0 20C-1.6 6 -3 3 -13 0C-3 -3 -1.6 -6 0 -20Z" fill="#F3D57E"></path></svg>
+<svg class="trail" width="7" height="7" viewBox="-20 -20 40 40" aria-hidden="true" style="position: absolute; left: 132px; top: 206px; animation-delay: 1.2s"><path d="M0 -20C1.6 -6 3 -3 13 0C3 3 1.6 6 0 20C-1.6 6 -3 3 -13 0C-3 -3 -1.6 -6 0 -20Z" fill="#F3D57E"></path></svg>
+<div class="fly" style="position: absolute; left: 100px; top: 110px; width: 216px; height: 144px">
+<dc-import name="Swallow" width="{{ 216 }}" hint-size="216px,144px"></dc-import>
+</div>
+<div style="position: absolute; left: 0; top: 298px; width: 412px; height: 44px; display: flex; align-items: center; justify-content: center; font-family: 'Doto', monospace; font-weight: 900; font-size: 21px; letter-spacing: 0.5px; color: #F3D57E; text-shadow: 0 2px 0 #3A2A08, 0 0 12px rgba(20,20,16,0.9)">sending</div>
+<div style="position: absolute; left: 0; top: 348px; width: 412px; display: flex; justify-content: center; font-family: 'Doto', monospace; font-weight: 800; font-size: 15px; color: #EBDDB8; text-shadow: 0 1px 2px #1D2A22">{{done}} of {{total}}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"done":{"editor":"int","default":2},"total":{"editor":"int","default":3},"$preview":{"width":412,"height":412}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const done = this.props.done ?? 2;
+    const total = Math.max(1, this.props.total ?? 3);
+    const frac = Math.min(0.999, Math.max(0.01, done / total));
+    const a = frac * 2 * Math.PI - Math.PI / 2;
+    const x = (206 + 203.5 * Math.cos(a)).toFixed(1);
+    const y = (206 + 203.5 * Math.sin(a)).toFixed(1);
+    return { done, total, rimArc: 'M206 2.5A203.5 203.5 0 ' + (frac > 0.5 ? 1 : 0) + ' 1 ' + x + ' ' + y };
+  }
+}
+</script>
+</body>
+</html>

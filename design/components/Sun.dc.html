@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brass sun with a face</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#455E4F}
+</style>
+</helmet>
+<div style="width: {{size}}px; height: {{size}}px; position: relative">
+<svg viewBox="-100 -100 200 200" width="{{size}}" height="{{size}}" aria-hidden="true" style="display: block; overflow: visible">
+<defs>
+<linearGradient id="sunRay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C8"></stop><stop offset="0.4" stop-color="#E7C162"></stop><stop offset="0.7" stop-color="#B4852F"></stop><stop offset="1" stop-color="#F2D78A"></stop></linearGradient>
+<radialGradient id="sunFace" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFF6D2"></stop><stop offset="0.45" stop-color="#EDCB6E"></stop><stop offset="0.85" stop-color="#BE8E37"></stop><stop offset="1" stop-color="#946A22"></stop></radialGradient>
+</defs>
+<g class="{{raysClass}}"><path d="{{dRays}}" fill="url(#sunRay)" stroke="#6E4E14" stroke-width="0.9" stroke-linejoin="round" style="filter: drop-shadow(0 2px 1.5px rgba(20,30,24,0.55))"></path></g>
+<circle cx="0" cy="0" r="50" fill="url(#sunFace)" stroke="#6E4E14" stroke-width="1" style="filter: drop-shadow(0 2px 2px rgba(20,30,24,0.5))"></circle>
+<path d="{{dBeads}}" fill="#FFF1C4" opacity="0.8"></path>
+<path d="{{dCheeks}}" fill="#9A6B22"></path>
+<g class="blink"><path d="{{dEyes}}" fill="none" stroke="#5A3D0C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{dPupils}}" fill="#5A3D0C"></path></g>
+<path d="{{dFace}}" fill="none" stroke="#5A3D0C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{dMouth}}" stroke="#5A3D0C" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="fill: {{mouthFill}}"></path>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"int","default":180},"mood":{"editor":"enum","options":["calm","listen","happy","wink","worried"],"default":"calm"},"level":{"editor":"range","min":0,"max":1,"step":0.01,"default":0.3},"lookX":{"editor":"range","min":-1,"max":1,"step":0.05,"default":0},"lookY":{"editor":"range","min":-1,"max":1,"step":0.05,"default":0},"spin":{"editor":"boolean","default":false},"$preview":{"width":180,"height":180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const size = Number(p.size ?? 180);
+    const mood = p.mood ?? 'calm';
+    const level = Math.max(0, Math.min(1, Number(p.level ?? 0.3)));
+    const lx = Number(p.lookX ?? 0);
+    const ly = Number(p.lookY ?? 0);
+    const f = (n) => n.toFixed(1);
+    const circle = (x, y, r) => 'M' + f(x - r) + ' ' + f(y) + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0';
+    let rays = '';
+    const n = 16;
+    for (let i = 0; i < n; i++) {
+      const th = (i / n) * 2 * Math.PI - Math.PI / 2;
+      const c = Math.cos(th);
+      const sn = Math.sin(th);
+      const P = (u, v) => f(u * c - v * sn) + ' ' + f(u * sn + v * c);
+      if (i % 2 === 0) {
+        const L = 30 + 14 * level + 3 * Math.sin(i * 2.3);
+        const left = [];
+        const right = [];
+        for (let k = 0; k <= 10; k++) {
+          const t = k / 10;
+          const u = 47 + L * t;
+          const vc = 6 * Math.sin(t * Math.PI * 1.5) * t;
+          const h = 7.5 * Math.pow(1 - t, 1.1) + 0.4;
+          left.push(P(u, vc + h));
+          right.push(P(u, vc - h));
+        }
+        rays += 'M' + left.join('L') + 'L' + right.reverse().join('L') + 'Z';
+      } else {
+        const L = 17 + 8 * level;
+        rays += 'M' + P(47, 5) + 'L' + P(47 + L, 0) + 'L' + P(47, -5) + 'Z';
+      }
+    }
+    let beads = '';
+    for (let k = 0; k < 40; k++) {
+      const a = (k / 40) * 2 * Math.PI;
+      beads += circle(44 * Math.cos(a), 44 * Math.sin(a), 1.2);
+    }
+    const cheeks = [-28, 28].map((x) => circle(x - 3.5, 10, 1.9) + circle(x + 3.5, 10, 1.9) + circle(x, 15, 1.9)).join('');
+    const eyes = [];
+    const pupils = [];
+    const open = (x, y) => {
+      eyes.push('M' + (x - 11) + ' ' + y + 'C' + (x - 6) + ' ' + (y - 7) + ' ' + (x + 6) + ' ' + (y - 7) + ' ' + (x + 11) + ' ' + y);
+      eyes.push('M' + (x - 11) + ' ' + y + 'C' + (x - 6) + ' ' + (y + 5) + ' ' + (x + 6) + ' ' + (y + 5) + ' ' + (x + 11) + ' ' + y);
+      pupils.push(circle(x + lx * 3.5, y - 0.5 + ly * 1.8, 3.4));
+    };
+    const happyEye = (x, y) => {
+      eyes.push('M' + (x - 10) + ' ' + (y + 2) + 'C' + (x - 5) + ' ' + (y - 6) + ' ' + (x + 5) + ' ' + (y - 6) + ' ' + (x + 10) + ' ' + (y + 2));
+    };
+    if (mood === 'happy') { happyEye(-18, -5); happyEye(18, -5); }
+    else if (mood === 'wink') { open(-18, -6); happyEye(18, -5); }
+    else { open(-18, -6); open(18, -6); }
+    let brows = 'M-31 -16C-23 -23 -12 -23 -4 -16M31 -16C23 -23 12 -23 4 -16';
+    if (mood === 'listen') brows = 'M-31 -20C-23 -27 -12 -27 -4 -19M31 -20C23 -27 12 -27 4 -19';
+    if (mood === 'worried') brows = 'M-30 -17C-23 -19 -12 -24 -5 -26M30 -17C23 -19 12 -24 5 -26';
+    const nose = 'M-4 -16C-2 -6 -2 4 -6 11C-3 14 2 14 5 11';
+    const mouths = {
+      calm: ['M-11 25C-6 21 -3 22 0 24C3 22 6 21 11 25C6 30 -6 30 -11 25Z', '#B07A2C'],
+      listen: ['M-6 26a6 7.5 0 1 0 12 0a6 7.5 0 1 0 -12 0Z', '#5A3D0C'],
+      happy: ['M-16 21C-9 32 9 32 16 21C8 25 -8 25 -16 21Z', '#B07A2C'],
+      wink: ['M-12 24C-4 30 6 29 13 20', 'none'],
+      worried: ['M-12 28C-8 24 -4 24 0 27C4 30 8 30 12 26', 'none']
+    };
+    const m = mouths[mood] || mouths.calm;
+    return {
+      size,
+      dRays: rays,
+      raysClass: p.spin ? 'spin' : '',
+      dBeads: beads,
+      dCheeks: cheeks,
+      dEyes: eyes.join(''),
+      dPupils: pupils.join(''),
+      dFace: brows + nose,
+      dMouth: m[0],
+      mouthFill: m[1]
+    };
+  }
+}
+</script>
+</body>
+</html>

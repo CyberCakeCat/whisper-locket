@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brass sky: today as orbits</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#3B1115}
+@keyframes tw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(0.66);opacity:0.5}}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(0.08)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
+.orb{animation-name:spin;animation-timing-function:linear;animation-iteration-count:infinite;transform-origin:50% 50%}
+</style>
+</helmet>
+<div style="width: 412px; height: 412px; border-radius: 50%; overflow: hidden; position: relative; background: #3B1115">
+<div style="position: absolute; left: 0; top: 0; width: 412px; height: 412px">
+<dc-import name="Sky" seed="{{ 7 }}" count="{{ 5 }}" clear="{{ 176 }}" tone="burgundy" hint-size="412px,412px"></dc-import>
+</div>
+<sc-for list="{{orbits}}" as="o" hint-placeholder-count="7">
+<div class="orb" style="position: absolute; left: 0; top: 0; width: 412px; height: 412px; animation-duration: {{o.dur}}s; animation-direction: {{o.dir}}">
+<svg width="412" height="412" viewBox="0 0 412 412" aria-hidden="true" style="display: block">
+<circle cx="206" cy="206" r="{{o.r}}" fill="none" stroke="#E2C779" stroke-width="1" stroke-dasharray="1 4" opacity="0.6"></circle>
+<path d="{{o.d}}" fill="url(#skyGold)" stroke="#6E4E14" stroke-width="0.7" stroke-linejoin="round" style="filter: drop-shadow(0 1px 1px rgba(20,30,24,0.6))"></path>
+</svg>
+</div>
+</sc-for>
+<div style="position: absolute; left: 150px; top: 150px; width: 112px; height: 112px">
+<dc-import name="Sun" size="{{ 112 }}" mood="happy" spin="{{ true }}" level="{{ 0.45 }}" hint-size="112px,112px"></dc-import>
+</div>
+<div style="position: absolute; left: 0; top: 24px; width: 412px; display: flex; justify-content: center; font-family: 'Doto', monospace; font-weight: 900; font-size: 18px; letter-spacing: 3px; color: #F3D57E; text-shadow: 0 2px 0 #5A400C, 0 2px 6px rgba(20,30,24,0.8)">TODAY</div>
+<div style="position: absolute; left: 0; top: 264px; width: 412px; display: flex; justify-content: center; font-family: 'Doto', monospace; font-weight: 800; font-size: 18px; color: #FBF1D6; text-shadow: 0 1px 2px #1E0A0D, 0 0 10px rgba(30,10,13,0.9)">a full sky today</div>
+<div style="position: absolute; left: 0; top: 294px; width: 412px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Doto', monospace; font-weight: 800; font-size: 14px; color: #FBF1D6; text-shadow: 0 2px 0 #3A2A08, 0 0 12px rgba(20,20,16,0.9)">
+<div style="display: flex; align-items: center; gap: 4px"><svg width="11" height="11" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0 -20C1.6 -6 3 -3 13 0C3 3 1.6 6 0 20C-1.6 6 -3 3 -13 0C-3 -3 -1.6 -6 0 -20Z" fill="#F3D57E"></path></svg><span>{{thoughts}} thoughts</span></div>
+<div style="display: flex; align-items: center; gap: 4px"><svg width="12" height="12" viewBox="-10 -10 20 20" aria-hidden="true"><path d="{{sunIcon}}" fill="#F3D57E"></path></svg><span>{{tasks}} tasks</span></div>
+<div style="display: flex; align-items: center; gap: 4px"><svg width="11" height="11" viewBox="-7 -7 14 14" aria-hidden="true"><path d="M0 -6A6 6 0 1 0 0 6A8 8 0 0 1 0 -6Z" fill="#F3D57E"></path></svg><span>{{ideas}} idea</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seed":{"editor":"int","default":4},"$preview":{"width":412,"height":412}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const day = ['thought', 'task', 'thought', 'idea', 'thought', 'task', 'thought'];
+    let s = ((this.props.seed ?? 4) * 7919 + 17) % 233280;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    const f = (n) => n.toFixed(1);
+    const star = (x, y, r) => {
+      const k = r / 20;
+      const X = (u) => f(x + u * k);
+      const Y = (v) => f(y + v * k);
+      return 'M' + X(0) + ' ' + Y(-20) + 'C' + X(1.6) + ' ' + Y(-6) + ' ' + X(3) + ' ' + Y(-3) + ' ' + X(13) + ' ' + Y(0) +
+        'C' + X(3) + ' ' + Y(3) + ' ' + X(1.6) + ' ' + Y(6) + ' ' + X(0) + ' ' + Y(20) +
+        'C' + X(-1.6) + ' ' + Y(6) + ' ' + X(-3) + ' ' + Y(3) + ' ' + X(-13) + ' ' + Y(0) +
+        'C' + X(-3) + ' ' + Y(-3) + ' ' + X(-1.6) + ' ' + Y(-6) + ' ' + X(0) + ' ' + Y(-20) + 'Z';
+    };
+    const sun = (x, y, r) => {
+      let d = 'M' + f(x - r * 0.55) + ' ' + f(y) + 'a' + f(r * 0.55) + ' ' + f(r * 0.55) + ' 0 1 0 ' + f(r * 1.1) + ' 0a' + f(r * 0.55) + ' ' + f(r * 0.55) + ' 0 1 0 ' + f(-r * 1.1) + ' 0';
+      for (let k = 0; k < 8; k++) {
+        const a = (k * Math.PI) / 4;
+        const c = Math.cos(a), sn = Math.sin(a);
+        const P = (u, v) => f(x + u * c - v * sn) + ' ' + f(y + u * sn + v * c);
+        d += 'M' + P(r * 0.62, r * 0.18) + 'L' + P(r * 1.05, 0) + 'L' + P(r * 0.62, -r * 0.18) + 'Z';
+      }
+      return d;
+    };
+    const moon = (x, y, r) => 'M' + f(x) + ' ' + f(y - r) + 'A' + r + ' ' + r + ' 0 1 0 ' + f(x) + ' ' + f(y + r) + 'A' + f(r * 1.35) + ' ' + f(r * 1.35) + ' 0 0 1 ' + f(x) + ' ' + f(y - r) + 'Z';
+    const orbits = day.map((type, i) => {
+      const r = 64 + i * 17;
+      const a = rnd() * 6.2832;
+      const x = 206 + r * Math.cos(a);
+      const y = 206 + r * Math.sin(a);
+      const d = type === 'task' ? sun(x, y, 9) : type === 'idea' ? moon(x, y, 7.5) : star(x, y, 9);
+      return { r, d, dur: (36 + i * 14).toFixed(0), dir: i % 2 ? 'reverse' : 'normal' };
+    });
+    return {
+      orbits,
+      sunIcon: sun(0, 0, 9),
+      thoughts: day.filter((x) => x === 'thought').length,
+      tasks: day.filter((x) => x === 'task').length,
+      ideas: day.filter((x) => x === 'idea').length
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brass fox, leaping</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#3B1115}
+</style>
+</helmet>
+<div style="width: {{w}}px; height: {{h}}px; position: relative">
+<svg viewBox="0 0 240 160" width="{{w}}" height="{{h}}" aria-hidden="true" style="display: block; overflow: visible; filter: drop-shadow(0 3px 2px rgba(20,16,12,0.55))">
+<defs>
+<linearGradient id="foxG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C8"></stop><stop offset="0.35" stop-color="#E7C162"></stop><stop offset="0.7" stop-color="#B4852F"></stop><stop offset="1" stop-color="#F2D78A"></stop></linearGradient>
+</defs>
+<path d="M84 104C70 116 56 128 40 138C36 136 38 130 42 127C56 118 66 108 74 98Z" fill="url(#foxG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M98 106C88 122 78 136 64 150C60 148 60 143 63 139C73 128 81 116 87 102Z" fill="url(#foxG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M76 98C58 88 38 78 14 80C6 82 4 90 10 95C28 102 50 106 74 110Z" fill="url(#foxG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M70 96C88 76 120 64 150 62C168 61 180 66 186 74C178 84 160 92 140 98C118 104 94 108 76 110C68 108 66 102 70 96Z" fill="url(#foxG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M176 80C190 90 204 100 218 110C214 114 208 114 204 112C192 102 180 94 168 88Z" fill="url(#foxG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M164 88C176 100 188 112 198 126C194 129 189 128 186 125C176 112 166 102 154 94Z" fill="url(#foxG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M200 50L206 28L213 48ZM192 53L194 33L203 50Z" fill="url(#foxG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M178 72C180 58 190 50 204 48C214 50 222 54 232 60C226 66 216 70 206 72C196 76 186 78 178 72Z" fill="url(#foxG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M98 82L104 88L110 82M114 76L120 82L126 76M130 72L136 78L142 72M146 70L152 76L158 70M90 92L96 98L102 92M108 88L114 94L120 88M126 84L132 90L138 84M24 84L30 90M36 84L42 92M48 86L54 94M60 90L64 98M18 92C30 96 46 100 62 102M194 60C200 64 208 64 214 62M202 52C204 46 206 40 206 34" fill="none" stroke="#7A5718" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"></path>
+<path d="M8 86C6 90 8 94 12 95C10 92 10 89 12 86Z" fill="#FFF4C8"></path>
+<path d="M210 56C213 54 217 54 219 57C216 58 213 58 210 56Z" fill="#4A320A"></path>
+<path d="M230 59L234 61L230 63Z" fill="#4A320A"></path>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"width":{"editor":"int","default":240},"$preview":{"width":240,"height":160}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const w = Number(this.props.width ?? 240);
+    return { w, h: Math.round((w * 160) / 240) };
+  }
+}
+</script>
+</body>
+</html>

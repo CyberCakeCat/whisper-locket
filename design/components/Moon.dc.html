@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brass crescent moon with a face</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#455E4F}
+</style>
+</helmet>
+<div style="width: {{size}}px; height: {{size}}px; position: relative">
+<svg viewBox="-100 -100 200 200" width="{{size}}" height="{{size}}" aria-hidden="true" style="display: block; overflow: visible">
+<defs>
+<radialGradient id="moonG" cx="0.3" cy="0.35" r="0.8"><stop offset="0" stop-color="#FFF6D2"></stop><stop offset="0.45" stop-color="#EBC86B"></stop><stop offset="0.85" stop-color="#BC8C35"></stop><stop offset="1" stop-color="#8E6520"></stop></radialGradient>
+</defs>
+<path d="{{dMoon}}" fill="url(#moonG)" stroke="#6E4E14" stroke-width="1.1" stroke-linejoin="round" style="filter: drop-shadow(0 3px 2px rgba(20,30,24,0.55))"></path>
+<path d="{{dBeads}}" fill="#FFF1C4" opacity="0.75"></path>
+<path d="{{dCheeks}}" fill="#9A6B22"></path>
+<g class="blink"><path d="{{dEye}}" fill="none" stroke="#5A3D0C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{dPupil}}" fill="#5A3D0C"></path></g>
+<path d="{{dLines}}" fill="none" stroke="#5A3D0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"int","default":180},"mood":{"editor":"enum","options":["calm","sleepy"],"default":"calm"},"$preview":{"width":180,"height":180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const size = Number(p.size ?? 180);
+    const sleepy = p.mood === 'sleepy';
+    const f = (n) => n.toFixed(1);
+    const circle = (x, y, rr) => 'M' + f(x - rr) + ' ' + f(y) + 'a' + rr + ' ' + rr + ' 0 1 0 ' + 2 * rr + ' 0a' + rr + ' ' + rr + ' 0 1 0 ' + -2 * rr + ' 0';
+    const R = 78, cx = 30, cy = -8, r = 64;
+    const d = Math.hypot(cx, cy);
+    const a = (R * R - r * r + d * d) / (2 * d);
+    const h = Math.sqrt(R * R - a * a);
+    const mx = (a * cx) / d, my = (a * cy) / d;
+    const pTop = { x: mx - (h * -cy) / d, y: my - (h * cx) / d };
+    const pBot = { x: mx + (h * -cy) / d, y: my + (h * cx) / d };
+    const thTop = Math.atan2(pTop.y, pTop.x);
+    const thBot = Math.atan2(pBot.y, pBot.x) - 2 * Math.PI;
+    let path = '';
+    for (let i = 0; i <= 90; i++) {
+      const t = thTop + ((thBot - thTop) * i) / 90;
+      path += (i ? 'L' : 'M') + f(R * Math.cos(t)) + ' ' + f(R * Math.sin(t));
+    }
+    const phBot = Math.atan2(pBot.y - cy, pBot.x - cx);
+    const phTop = Math.atan2(pTop.y - cy, pTop.x - cx) + 2 * Math.PI;
+    const g = (s, c, w) => Math.exp(-Math.pow((s - c) / w, 2));
+    const bump = (s) => 5 * g(s, 0.28, 0.05) + 3.2 * g(s, 0.37, 0.02) + 3.6 * g(s, 0.415, 0.02) + 12 * g(s, 0.5, 0.04) + 3 * g(s, 0.63, 0.04);
+    const ph = (s) => phBot + (phTop - phBot) * s;
+    for (let i = 0; i <= 140; i++) {
+      const s = i / 140;
+      const q = ph(s);
+      const rr = r - bump(s);
+      path += 'L' + f(cx + rr * Math.cos(q)) + ' ' + f(cy + rr * Math.sin(q));
+    }
+    path += 'Z';
+    const at = (s, rr) => {
+      const q = ph(s);
+      return { x: cx + rr * Math.cos(q), y: cy + rr * Math.sin(q), e: { x: Math.cos(q), y: Math.sin(q) }, t: { x: -Math.sin(q), y: Math.cos(q) } };
+    };
+    const pt = (o, ue, ut) => f(o.x + ue * o.e.x + ut * o.t.x) + ' ' + f(o.y + ue * o.e.y + ut * o.t.y);
+    const E = at(0.585, r + 12);
+    let eye = '';
+    let pupil = '';
+    if (sleepy) {
+      eye = 'M' + pt(E, -7, 1) + 'C' + pt(E, -3, -4) + ' ' + pt(E, 3, -4) + ' ' + pt(E, 7, 1);
+      eye += 'M' + pt(E, -4, -2.6) + 'L' + pt(E, -5.5, -6.5) + 'M' + pt(E, 0, -3.2) + 'L' + pt(E, 0, -7.5) + 'M' + pt(E, 4, -2.6) + 'L' + pt(E, 5.5, -6.5);
+    } else {
+      eye = 'M' + pt(E, -7, 0) + 'C' + pt(E, -3, 5) + ' ' + pt(E, 3, 5) + ' ' + pt(E, 7, 0);
+      eye += 'M' + pt(E, -7, 0) + 'C' + pt(E, -3, -3.5) + ' ' + pt(E, 3, -3.5) + ' ' + pt(E, 7, 0);
+      const pp = at(0.585, r + 9.5);
+      pupil = circle(pp.x, pp.y + 0.3, 2.6);
+    }
+    const brow = 'M' + pt(E, -8, 8) + 'Q' + pt(E, 0, 12) + ' ' + pt(E, 8, 8.5);
+    const L = at(0.393, r - 1.5);
+    const mouth = 'M' + pt(L, 0, 0) + 'L' + pt(L, 8, -0.5);
+    const C = at(0.45, r + 14);
+    const cheeks = circle(C.x, C.y, 1.8) + circle(C.x + 4 * C.t.x, C.y + 4 * C.t.y, 1.8) + circle(C.x + 4 * C.e.x, C.y + 4 * C.e.y, 1.8);
+    let beads = '';
+    for (let k = 0; k < 60; k++) {
+      const t = thTop + ((thBot - thTop) * k) / 59;
+      const x = (R - 6) * Math.cos(t);
+      const y = (R - 6) * Math.sin(t);
+      if (Math.hypot(x - cx, y - cy) > r + 7) beads += circle(x, y, 1.2);
+    }
+    return { size, dMoon: path, dEye: eye, dPupil: pupil, dLines: brow + mouth, dCheeks: cheeks, dBeads: beads };
+  }
+}
+</script>
+</body>
+</html>

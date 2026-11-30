@@ -1,0 +1,13 @@
+part,why,qty,price_gbp,estimate,where,link
+Waveshare ESP32-S3-Touch-LCD-1.46 (with glass),round touch screen + microphone + microSD + Wi-Fi,1,29.75,no,Amazon UK / The Pi Hut,https://thepihut.com/products/esp32-s3-development-board-with-1-46-round-display-412-x-412
+LiPo battery 1200 mAh 753048 with JST PH 2.0 plug,power,1,9.99,no,Amazon UK,
+Adafruit Micro Lipo charger v2 (USB-A),charges the battery outside the pendant,1,5.70,no,The Pi Hut,https://thepihut.com/products/adafruit-micro-lipo-usb-liion-lipoly-charger-v1
+JST PH 2-pin cable male header 200 mm,battery side of the adapter,1,0.80,no,The Pi Hut,https://thepihut.com/products/jst-ph-2-pin-cable-male-header-200mm
+PicoBlade 1.25 mm 2-pin cable pair,board side of the adapter,1,0.90,no,The Pi Hut,https://www.thepihut.com/products/adafruit-1-25mm-pitch-2-pin-cable-matching-pair-40cm-long
+microSD card 16 GB+ (FAT32),recordings wait here,1,5.00,yes,any shop,
+Foam double-sided tape 10 m,holds the battery,1,2.50,no,The Pi Hut,https://thepihut.com/products/double-sided-foam-tape-10m
+M2 x 6 screws (small set),fixes the loop,1,5.00,yes,Amazon UK,
+Braided cord 3 mm (10 m),about 70 cm per pendant,1,5.00,yes,craft shop,
+Wool felt 1 mm (sheet),the pocket,1,2.50,yes,craft shop,
+EVA foam 3 mm + thin card,padding,1,,yes,craft shop,
+Printed loop (PLA ~0.2 g),hangs the pendant,1,,yes,print yourself or a print service,

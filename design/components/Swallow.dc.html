@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brass swallow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#455E4F}
+</style>
+</helmet>
+<div style="width: {{w}}px; height: {{h}}px; position: relative">
+<svg viewBox="0 0 240 160" width="{{w}}" height="{{h}}" aria-hidden="true" style="display: block; overflow: visible; filter: drop-shadow(0 3px 2px rgba(20,30,24,0.55))">
+<defs>
+<linearGradient id="swG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C8"></stop><stop offset="0.35" stop-color="#E7C162"></stop><stop offset="0.7" stop-color="#B4852F"></stop><stop offset="1" stop-color="#F2D78A"></stop></linearGradient>
+</defs>
+<g class="wingD">
+<path d="M162 86C168 104 166 124 150 150C146 134 142 124 134 114C134 126 130 136 122 146C122 128 118 116 108 104C124 100 144 94 162 86Z" fill="url(#swG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M156 92C156 108 152 124 146 138M146 96C144 110 138 124 128 138M136 100C134 110 128 118 118 126" fill="none" stroke="#7A5718" stroke-width="0.8" opacity="0.75"></path>
+</g>
+<path d="M100 88C76 82 48 74 14 64C42 80 70 92 96 96Z" fill="url(#swG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M98 94C76 100 50 110 20 124C50 114 76 106 100 99Z" fill="url(#swG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M96 90C70 84 46 76 24 68M96 97C72 103 50 111 30 119" fill="none" stroke="#7A5718" stroke-width="0.8" opacity="0.75"></path>
+<path d="M206 66C200 58 184 56 168 62C146 70 122 82 96 90C120 96 146 98 166 92C182 88 198 84 206 76C209 73 209 69 206 66Z" fill="url(#swG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M205 67L218 71L206 75Z" fill="#C99A45" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M180 76q4 3 8 0M168 80q4 3 8 0M156 84q4 3 8 0M144 87q4 3 8 0M132 90q4 3 8 0M174 70q4 3 8 0M162 74q4 3 8 0M150 78q4 3 8 0" fill="none" stroke="#7A5718" stroke-width="0.8" opacity="0.8"></path>
+<g class="wingU">
+<path d="M172 64C164 40 136 16 92 4C104 16 112 22 118 30C108 26 100 26 92 26C106 36 118 44 128 52C118 50 110 52 102 54C120 62 134 70 146 76Z" fill="url(#swG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M162 60C152 44 132 28 104 12M156 64C144 52 126 40 102 30M150 68C138 60 124 54 112 52M144 72C134 68 124 64 114 60" fill="none" stroke="#7A5718" stroke-width="0.8" opacity="0.75"></path>
+</g>
+<circle cx="197" cy="68" r="4.2" fill="none" stroke="#7A5718" stroke-width="0.8"></circle>
+<circle cx="197.5" cy="68" r="2.2" fill="#4A320A"></circle>
+<path d="M227 64C227.8 69 228.6 70 233 71C228.6 72 227.8 73 227 78C226.2 73 225.4 72 221 71C225.4 70 226.2 69 227 64Z" fill="#FFF0BE" stroke="#6E4E14" stroke-width="0.6"></path>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"width":{"editor":"int","default":240},"$preview":{"width":240,"height":160}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const w = Number(this.props.width ?? 240);
+    return { w, h: Math.round((w * 160) / 240) };
+  }
+}
+</script>
+</body>
+</html>

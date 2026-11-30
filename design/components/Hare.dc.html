@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brass hare</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#415A4B}
+</style>
+</helmet>
+<div style="width: {{size}}px; height: {{size}}px; position: relative">
+<svg viewBox="0 0 200 200" width="{{size}}" height="{{size}}" aria-hidden="true" style="display: block; overflow: visible; filter: drop-shadow(0 3px 2px rgba(20,24,20,0.55))">
+<defs>
+<linearGradient id="hareG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C8"></stop><stop offset="0.35" stop-color="#E7C162"></stop><stop offset="0.7" stop-color="#B4852F"></stop><stop offset="1" stop-color="#F2D78A"></stop></linearGradient>
+</defs>
+<g transform="{{earT}}">
+<path d="M136 70C124 50 114 30 114 12C124 26 134 46 142 66Z" fill="url(#hareG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M144 68C136 44 132 22 138 6C146 20 152 42 152 66Z" fill="url(#hareG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M144 60C140 44 138 28 140 14M130 60C124 46 120 32 119 20" fill="none" stroke="#7A5718" stroke-width="0.8" opacity="0.75"></path>
+</g>
+<path d="M30 128a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z" fill="url(#hareG)" stroke="#6E4E14" stroke-width="1"></path>
+<path d="M40 160C30 130 44 98 78 88C100 82 122 86 136 98C150 110 154 128 150 146C148 156 140 162 128 164L60 166C50 166 42 164 40 160Z" fill="url(#hareG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M50 160C70 162 96 164 112 166C116 168 112 172 104 172L52 172C44 170 44 162 50 160Z" fill="url(#hareG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M132 118C136 136 140 152 152 164C158 168 160 172 154 172L132 172C130 154 128 138 124 124Z" fill="url(#hareG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M128 90C126 72 140 62 156 64C170 66 178 76 177 88C175 98 164 104 150 104C138 104 130 98 128 90Z" fill="url(#hareG)" stroke="#6E4E14" stroke-width="1" stroke-linejoin="round"></path>
+<path d="M66 126C70 112 84 108 92 116C98 122 94 132 86 132C80 132 78 126 82 122M100 140C106 134 114 134 118 140C112 144 106 144 100 140ZM58 104C66 98 76 96 84 98M134 110L140 114M134 120L140 124M134 130L140 134M177 90L190 88M177 93L190 97M140 84C144 90 150 92 156 92" fill="none" stroke="#7A5718" stroke-width="0.9" stroke-linecap="round" opacity="0.8"></path>
+<path d="{{dDots}}" fill="#8A6420" opacity="0.85"></path>
+<g class="blink"><path d="{{dEye}}" stroke="#4A320A" stroke-width="1.6" stroke-linecap="round" style="fill: {{eyeFill}}"></path></g>
+<path d="M173 84L178 86L173 89Z" fill="#7A5718"></path>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"int","default":180},"level":{"editor":"range","min":0,"max":1,"step":0.01,"default":0.6},"sleepy":{"editor":"boolean","default":false},"$preview":{"width":180,"height":180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const level = Math.max(0, Math.min(1, Number(p.level ?? 0.6)));
+    const circle = (x, y, r) => 'M' + (x - r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 0 ' + -2 * r + ' 0';
+    const dots = [[70, 100], [76, 103], [73, 108], [104, 96], [110, 99], [107, 104], [116, 120], [122, 123], [119, 128], [60, 140], [66, 143], [63, 148]]
+      .map((q) => circle(q[0], q[1], 1.8)).join('');
+    const sleepy = p.sleepy === true;
+    return {
+      size: Number(p.size ?? 180),
+      earT: 'rotate(' + (-30 + 32 * level).toFixed(1) + ' 146 68)',
+      dDots: dots,
+      dEye: sleepy ? 'M150 79C153 83 160 83 164 79' : 'M150 79C153 74 160 74 164 79C160 83 153 83 150 79Z',
+      eyeFill: sleepy ? 'none' : '#4A320A'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brass sky: recording</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#415A4B}
+@keyframes tw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(0.66);opacity:0.5}}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(0.08)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes gem{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.45;transform:scale(0.85)}}
+.gem{animation:gem 1.2s ease-in-out infinite}
+@keyframes whisper{0%{opacity:0;transform:translateY(4px)}15%,85%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-4px)}}
+.whisper{animation:whisper 3s ease-in-out infinite}
+</style>
+</helmet>
+<div style="width: 412px; height: 412px; border-radius: 50%; overflow: hidden; position: relative; background: #415A4B">
+<div style="position: absolute; left: 0; top: 0; width: 412px; height: 412px">
+<dc-import name="Sky" seed="{{ 5 }}" count="{{ 6 }}" clear="{{ 168 }}" tone="sage" hint-size="412px,412px"></dc-import>
+</div>
+<svg width="412" height="412" viewBox="0 0 412 412" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<path d="{{rimArc}}" fill="none" stroke="#C8324A" stroke-width="3.5" stroke-linecap="round"></path>
+</svg>
+<div style="position: absolute; left: 16px; top: 16px; width: 380px; height: 380px">
+<dc-import name="Constellation" seed="{{ seed }}" size="{{ 380 }}" progress="{{ progress }}" count="{{ 10 }}" hint-size="380px,380px"></dc-import>
+</div>
+<div style="position: absolute; left: 118px; top: 108px; width: 160px; height: 160px">
+<dc-import name="Hare" size="{{ 160 }}" level="{{ level }}" hint-size="160px,160px"></dc-import>
+</div>
+<div style="position: absolute; left: 0; top: 90px; width: 412px; display: flex; justify-content: center; align-items: center; gap: 7px; font-family: 'Doto', monospace; font-weight: 900; font-size: 13px; letter-spacing: 2px; color: #FBF1D6; text-shadow: 0 1px 2px #1D2A22">
+<div class="gem" style="width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FF9AA6 0%, #C8324A 55%, #7A1024 100%); border: 1px solid #E2C06A"></div>
+<span>REC {{elapsed}}</span>
+</div>
+<div class="whisper" style="position: absolute; left: 0; top: 270px; width: 412px; display: flex; justify-content: center; font-family: 'Doto', monospace; font-weight: 800; font-size: 19px; color: #FBF1D6; text-shadow: 0 1px 2px #1D2A22, 0 0 10px rgba(29,42,34,0.85)">{{whisper}}</div>
+<div style="position: absolute; left: 0; top: 298px; width: 412px; height: 44px; display: flex; align-items: center; justify-content: center; font-family: 'Doto', monospace; font-weight: 900; font-size: 21px; letter-spacing: 0.5px; color: #F3D57E; text-shadow: 0 2px 0 #3A2A08, 0 0 12px rgba(20,20,16,0.9)">recording a thought</div>
+<div style="position: absolute; left: 0; top: 348px; width: 412px; display: flex; justify-content: center; font-family: 'Doto', monospace; font-weight: 800; font-size: 15px; color: #EBDDB8; text-shadow: 0 1px 2px #1D2A22">press to stop</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seed":{"editor":"int","default":5},"live":{"editor":"boolean","default":true},"$preview":{"width":412,"height":412}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t: 62 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.props.live === false) return;
+      this.setState((s) => ({ t: (s.t + 1) % 150 }));
+    }, 100);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const t = this.state.t;
+    const secs = Math.floor(t / 10);
+    const frac = Math.max(0.004, secs / 120);
+    const a = frac * 2 * Math.PI - Math.PI / 2;
+    const x = (206 + 203.5 * Math.cos(a)).toFixed(1);
+    const y = (206 + 203.5 * Math.sin(a)).toFixed(1);
+    const words = ['go on...', 'mm-hm', 'tell me more', "I'm listening"];
+    return {
+      seed: this.props.seed ?? 5,
+      progress: Math.min(1, t / 110),
+      level: 0.3 + 0.7 * Math.abs(Math.sin(t * 0.9) * Math.sin(t * 0.37 + 1)),
+      lookX: Math.sin(t * 0.06) * 0.9,
+      lookY: -0.5 + 0.3 * Math.sin(t * 0.11),
+      elapsed: '0:' + String(secs).padStart(2, '0'),
+      whisper: words[Math.floor(t / 30) % words.length],
+      rimArc: 'M206 2.5A203.5 203.5 0 ' + (frac > 0.5 ? 1 : 0) + ' 1 ' + x + ' ' + y
+    };
+  }
+}
+</script>
+</body>
+</html>
